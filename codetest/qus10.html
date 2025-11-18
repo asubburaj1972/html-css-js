@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Missing Number</title>
+</head>
+<body>
+  <h2>Find the Missing Number</h2>
+  <input type="text" id="numbers" placeholder="Enter numbers">
+  <button onclick="showNumber()">clickit</button>
+
+  <p id="result"></p>
+
+  <script>
+    function findMissingNumber(arr) {
+      const set = new Set(arr);
+      for (let i = 1; i <= arr.length + 1; i++) {
+        if (!set.has(i)) return i;
+      }
+    }
+
+    function showNumber() {
+      let input = document.getElementById("numbers").value.trim();
+
+      if (input === "") {
+        document.getElementById("result").innerHTML = "Please enter some numbers.";
+        return;
+      }
+
+      let arr = input.split(',').map(num => parseInt(num.trim())).filter(n => !isNaN(n));
+
+      if (arr.length < 2) {
+        document.getElementById("result").innerHTML = "Enter at least two numbers.";
+        return;
+      }
+
+      let missing = findMissingNumber(arr);
+      document.getElementById("result").innerHTML = `<strong>Missing Number:</strong> ${missing}`;
+    }
+  </script>
+</body>
+</html>

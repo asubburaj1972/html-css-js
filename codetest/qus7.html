@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Character Frequency Counter</title>
+</head>
+<body>
+  <h2>Character Frequency Counter</h2>
+
+  <input type="text" id="word" placeholder="Enter a word">
+  <button onclick="showCharCount()">Submit</button>
+
+  <p id="result"></p>
+
+  <script>
+    function countChars(str) {
+      const freq = {};
+      for (let [index, char] of [...str].entries()) {
+        freq[char] = (freq[char] || 0) + 1;
+      }
+      return freq;
+    }
+
+    function showCharCount() {
+      const input = document.getElementById("word").value.trim();
+      if (input === "") {
+        document.getElementById("result").innerHTML = "Please enter a word.";
+        return;
+      }
+
+      const counts = countChars(input);
+
+      let output = "";
+      for (let [char, count] of Object.entries(counts)) {
+        output += `<li><strong>${char}</strong>: ${count}</li>`;
+      }
+
+      document.getElementById("result").innerHTML = `
+        <strong>Character Count:</strong>
+        <ul>${output}</ul>
+      `;
+    }
+  </script>
+</body>
+</html>

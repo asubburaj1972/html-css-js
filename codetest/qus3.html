@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Longest Word</title>
+</head>
+<body>
+  <h2>Find the Longest Word</h2>
+  <input type="text" id="sentence" placeholder="Enter a sentence">
+  <button onclick="showLongestWord()">Find Longest Word</button>
+     <p id="result"></p>
+
+  <script>
+    function findLongestWord(sentence) {
+let longest = "";
+      sentence.split(' ').forEach(word => {
+    if (word.length > longest.length) {
+          longest = word;
+        }
+      });
+      return longest;
+    }
+
+    function showLongestWord() {
+    const input = document.getElementById("sentence").value;
+    if (input.trim() === "") {
+    document.getElementById("result").innerHTML = "Please enter a sentence.";
+        return;
+      }
+      const longest = findLongestWord(input);
+      document.getElementById("result").innerHTML = `<strong>Longest word:</strong> ${longest}`;
+    }
+  </script>
+</body>
+</html>

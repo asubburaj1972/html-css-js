@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sum of Digits</title>
+</head>
+<body>
+  <h2>Sum of Digits</h2>
+
+  <input type="number" id="number" placeholder="Enter a number">
+  <button onclick="showSum()">Find Sum</button>
+
+  <p id="result"></p>
+
+  <script>
+    function sumOfDigits(num) {
+      let sum = 0;
+      let digits = num.toString();
+      for (let d of digits) {
+        sum += Number(d);
+      }
+      return sum;
+    }
+
+    function showSum() {
+      const input = document.getElementById("number").value.trim();
+
+      if (input === "") {
+        document.getElementById("result").innerHTML = "Please enter number.";
+        return;
+      }
+      const num = parseInt(input);
+      if (isNaN(num)) {
+        document.getElementById("result").innerHTML = "Please enter a valid number.";
+        return;
+      }
+      const result = sumOfDigits(num);
+      document.getElementById("result").innerHTML = `Sum of digits: ${result}`;
+    }
+  </script>
+</body>
+</html>

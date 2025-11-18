@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find Second Largest Number</title>
+</head>
+<body>
+  <h2>Find the Second Largest Number</h2>
+
+  <input type="text" id="numbers" placeholder="Enter numbers separated by commas">
+  <button onclick="showSecondLargest()">Find</button>
+
+  <p id="result"></p>
+
+  <script>
+    function secondLargest(arr) {
+      const unique = [...new Set(arr)];
+      unique.sort((a, b) => b - a);
+      return unique[1];
+    }
+    function showSecondLargest() {
+      const input = document.getElementById("numbers").value;
+      if (input.trim() === "") {
+        document.getElementById("result").innerHTML = "Please enter some numbers.";
+        return;
+      }
+
+      const arr = input.split(',').map(num => parseFloat(num.trim())).filter(n => !isNaN(n));
+
+      if (arr.length < 2) {
+        document.getElementById("result").innerHTML = "Enter at least two valid numbers.";
+        return;
+      }
+
+      const result = secondLargest(arr);
+      document.getElementById("result").innerHTML = `Second Largest Number:${result}`;
+    }
+  </script>
+</body>
+</html>

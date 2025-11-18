@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reverse String</title>
+</head>
+<body>
+    <h2>Number of vowels</h2>
+    <input type="text" id="word" placeholder="Enter a word">
+    <button onclick="showReverse()">submit</button>
+    <p id="result"></p>
+
+    <script>
+        function countVowels(str) {   
+            const vowels = ['a', 'e', 'i', 'o', 'u'];   
+            return str
+                .toLowerCase()
+                .split('')
+                .filter(char => vowels.includes(char)).length;
+        }
+
+        console.log(countVowels("Education")); // Example output: 5
+
+        function reverseString(str) {
+            return str.split('').reverse().join('');
+        }
+
+        function showReverse() {
+            let input = document.getElementById("word").value;
+            if (input.trim() === "") {
+                document.getElementById("result").innerHTML = "Please enter a word.";
+                return;
+            }
+            let vowelCount = countVowels(input);
+            document.getElementById("result").innerHTML = `
+                <strong>Vowels:</strong> ${vowelCount}
+            `;
+        }
+    </script>
+</body>
+</html>
